@@ -1,7 +1,7 @@
 import { memo, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { ThemeContext } from '@store/context'
-import { answerFor, quickQuestions } from './knowledge'
+import { answerFor, buildSystemPrompt, quickQuestions } from './knowledge'
 
 interface Message {
 	id: number
@@ -10,10 +10,15 @@ interface Message {
 	done: boolean
 }
 
+interface HistoryItem {
+	role: 'user' | 'assistant'
+	content: string
+}
+
 const welcome: Message = {
 	id: 0,
 	role: 'bot',
-	text: '你好，我是这个作品集的 AI 助手。可以问我项目、技术栈、亮点或联系方式。',
+	text: '你好，我是这个作品集的 AI 助手。项目、技术栈、亮点、联系方式都可以问我。',
 	done: true,
 }
 
@@ -54,10 +59,17 @@ const AiChat = memo(() => {
 	const [messages, setMessages] = useState<Message[]>([welcome])
 	const [typing, setTyping] = useState(false)
 	const timerRef = useRef<number | null>(null)
-	const indexRef = useRef(0)
-	const answerRef = useRef('')
+	// 已经收到但还没打出来的文字
+	const bufferRef = useRef('')
+	// 上游是否已经结束（流关闭或降级完成）
+	const closedRef = useRef(false)
+	// 是否已经收到过第一个有效字符（用于去掉开头的空行）
+	const receivedRef = useRef(false)
+	const abortRef = useRef<AbortController | null>(null)
 	const idRef = useRef(1)
 	const listRef = useRef<HTMLDivElement | null>(null)
+	// 本次回答是否来自真实模型
+	const [live, setLive] = useState(false)
 
 	// 立刻结束打字机，把剩余文字一次性补全
 	const finishTyping = useCallback((instant: boolean) => {
@@ -65,32 +77,40 @@ const AiChat = memo(() => {
 			window.clearInterval(timerRef.current)
 			timerRef.current = null
 		}
-		if (instant && answerRef.current) {
-			setMessages((prev) =>
-				prev.map((msg, index) =>
-					index === prev.length - 1
-						? { ...msg, text: answerRef.current, done: true }
-						: msg
+		if (instant) {
+			closedRef.current = true
+			const rest = bufferRef.current
+			bufferRef.current = ''
+			if (rest) {
+				setMessages((prev) =>
+					prev.map((msg, index) =>
+						index === prev.length - 1
+							? { ...msg, text: msg.text + rest, done: true }
+							: msg
+					)
 				)
-			)
+			}
 		}
 		setTyping(false)
 	}, [])
 
-	// 打字机：定时把回答逐字写入最后一条机器人消息
-	const startTyping = useCallback((answer: string) => {
-		answerRef.current = answer
-		indexRef.current = 0
+	// 打字机：定时从缓冲区取字符写入最后一条机器人消息
+	const startReveal = useCallback(() => {
+		if (timerRef.current !== null) return
 		setTyping(true)
 		timerRef.current = window.setInterval(() => {
-			indexRef.current = Math.min(indexRef.current + 2, answer.length)
-			const visible = answer.slice(0, indexRef.current)
-			setMessages((prev) =>
-				prev.map((msg, index) =>
-					index === prev.length - 1 ? { ...msg, text: visible } : msg
+			if (bufferRef.current) {
+				const step = Math.min(2, bufferRef.current.length)
+				const chunk = bufferRef.current.slice(0, step)
+				bufferRef.current = bufferRef.current.slice(step)
+				setMessages((prev) =>
+					prev.map((msg, index) =>
+						index === prev.length - 1 ? { ...msg, text: msg.text + chunk } : msg
+					)
 				)
-			)
-			if (indexRef.current >= answer.length) {
+				return
+			}
+			if (closedRef.current) {
 				if (timerRef.current !== null) {
 					window.clearInterval(timerRef.current)
 					timerRef.current = null
@@ -102,7 +122,7 @@ const AiChat = memo(() => {
 				)
 				setTyping(false)
 			}
-		}, 24)
+		}, 16)
 	}, [])
 
 	useEffect(() => {
@@ -110,6 +130,7 @@ const AiChat = memo(() => {
 			if (timerRef.current !== null) {
 				window.clearInterval(timerRef.current)
 			}
+			abortRef.current?.abort()
 		}
 	}, [])
 
@@ -120,9 +141,79 @@ const AiChat = memo(() => {
 		}
 	}, [messages, open])
 
+	// 请求 /api/chat，边收 SSE 边写进缓冲区；失败则降级到本地知识库
+	const ask = async (question: string, history: HistoryItem[]) => {
+		const controller = new AbortController()
+		abortRef.current = controller
+		try {
+			const response = await fetch('/api/chat', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({
+					messages: [
+						{ role: 'system', content: buildSystemPrompt() },
+						...history,
+						{ role: 'user', content: question },
+					],
+				}),
+				signal: controller.signal,
+			})
+			if (!response.ok || !response.body) {
+				throw new Error(`接口不可用：${response.status}`)
+			}
+			setLive(true)
+			const reader = response.body.getReader()
+			const decoder = new TextDecoder()
+			let raw = ''
+			while (true) {
+				const { value, done } = await reader.read()
+				if (done) break
+				raw += decoder.decode(value, { stream: true })
+				let newline = raw.indexOf('\n')
+				while (newline >= 0) {
+					const line = raw.slice(0, newline).trim()
+					raw = raw.slice(newline + 1)
+					newline = raw.indexOf('\n')
+					if (!line.startsWith('data:')) continue
+					const chunk = line.slice(5).trim()
+					if (!chunk || chunk === '[DONE]') continue
+					try {
+						let content = JSON.parse(chunk)?.choices?.[0]?.delta?.content
+						if (typeof content !== 'string') continue
+						// 首段去掉开头的空行，避免气泡顶部留白
+						if (!receivedRef.current) {
+							content = content.replace(/^\s+/, '')
+							if (!content) continue
+							receivedRef.current = true
+						}
+						bufferRef.current += content
+					} catch {
+						// 分片被截断时跳过，等下一段拼完整
+					}
+				}
+			}
+		} catch {
+			if (!bufferRef.current && !controller.signal.aborted) {
+				setLive(false)
+				bufferRef.current = answerFor(question)
+			}
+		} finally {
+			closedRef.current = true
+			abortRef.current = null
+		}
+	}
+
 	const send = (text: string) => {
 		const question = text.trim()
 		if (!question || typing) return
+		// 只带最近 6 条上下文，控制 token
+		const history: HistoryItem[] = messages
+			.filter((message) => message.text.trim())
+			.slice(-6)
+			.map((message) => ({
+				role: message.role === 'user' ? 'user' : 'assistant',
+				content: message.text,
+			}))
 		const userMessage: Message = {
 			id: idRef.current++,
 			role: 'user',
@@ -137,7 +228,11 @@ const AiChat = memo(() => {
 		}
 		setMessages((prev) => [...prev, userMessage, botMessage])
 		setInput('')
-		startTyping(answerFor(question))
+		bufferRef.current = ''
+		closedRef.current = false
+		receivedRef.current = false
+		startReveal()
+		void ask(question, history)
 	}
 
 	const submit = (event: FormEvent) => {
@@ -181,13 +276,16 @@ const AiChat = memo(() => {
 							<span
 								className={`text-[11px] px-[6px] py-[2px] rounded-full border ${divider} ${muted}`}
 							>
-								Mock
+								{live ? '在线模型' : 'Mock'}
 							</span>
 						</div>
 						<div className='flex items-center gap-[10px]'>
 							{typing ? (
 								<button
-									onClick={() => finishTyping(true)}
+									onClick={() => {
+										abortRef.current?.abort()
+										finishTyping(true)
+									}}
 									className={`text-[12px] ${muted} hover:opacity-70 transition`}
 								>
 									停止
@@ -219,7 +317,7 @@ const AiChat = memo(() => {
 										message.role === 'user' ? 'bg-2 text-black' : botBubble
 									}`}
 								>
-									{message.text ||
+									{message.text.replace(/\*\*/g, '') ||
 										(message.role === 'bot' && !message.done ? '正在输入…' : '')}
 								</div>
 							</div>

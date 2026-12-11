@@ -64,7 +64,7 @@ const knowledge: KnowledgeItem[] = [
 	{
 		keywords: ['ai', '客服', '打字机', '模型', '对话', 'chat'],
 		answer:
-			'现在的我是纯前端 Mock：预置知识库 + 关键词匹配 + 打字机逐字输出，不依赖网络和密钥，现场演示不会挂。后续可以接入真实大模型，用 Serverless 代理隐藏 Key，并保留 Mock 作为降级。',
+			'这个助手接的是 agnes-2.5-flash 大模型，走 EdgeOne 云函数做服务端代理，Key 只放在环境变量里，前端拿不到。模型或网络不可用时会自动降级到本地知识库，保证演示不中断。',
 	},
 	{
 		keywords: ['部署', 'vercel', 'github', '上线', '性能', '打包', '拆包'],
@@ -74,6 +74,35 @@ const knowledge: KnowledgeItem[] = [
 
 const fallback =
 	'这个问题我还没准备答案。你可以问我：做过哪些项目、技术栈、项目亮点、怎么联系我。'
+
+// 真实模型使用的人设与资料，内容全部来自 profile.ts，改资料只需改一个文件
+export function buildSystemPrompt(): string {
+	return `你是 ${profile.name} 作品集网站里的 AI 助手，代表 ${profile.name} 回答访客（多为面试官或招聘方）的问题。
+
+回答要求：
+1. 只依据下面的资料回答，资料里没有的信息就说“这个我还不知道”，不要编造项目、公司、学历或薪资。
+2. 面向面试场景，先给结论再补一句细节，控制在 120 字以内，可用短句分点。
+3. 用中文，语气自然、自信，不要自称大模型或 AI 接口。
+4. 用纯文本回答：不要用 Markdown 语法（不要 **、#、表格、代码块），分点就用「·」开头；开头不要换行。
+5. 被问到联系方式时，直接给出下面的邮箱与所在城市。
+
+资料：
+姓名：${profile.name}
+职位：${profile.role}
+简介：${profile.intro}
+邮箱：${profile.email}
+城市：${profile.location}
+源码：${profile.github}
+
+技术栈：
+${skillsText}
+
+代表作品：
+${worksText}
+
+项目亮点：
+${highlightsText}`
+}
 
 export function answerFor(question: string): string {
 	const text = question.toLowerCase().trim()
