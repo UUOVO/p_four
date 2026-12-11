@@ -1,20 +1,23 @@
 // 路由表
+import { lazy } from 'react'
 import { createBrowserRouter } from 'react-router-dom'
-import Home from '@/home/index'
-import Works from '@/works/index'
-import About from '@/about/index'
-import Example from '@/example'
-import Permissions from '@/permissions'
-import Statistic from '@/statistics'
-import Steer from '@/steer'
-import LoginComp from '@/login/login'
 import Login from '@/login'
-import Search from '@/comp/search'
-import Card from '@/comp/card'
-import Bar from '@/comp/bar'
-import Selector from '@/comp/selector'
-import NotFound from '@/notFound'
-import TextDemo from '@component/textDemo/primaryText'
+
+// 页面按需加载，首屏只加载入口页
+const Home = lazy(() => import('@/home/index'))
+const Works = lazy(() => import('@/works/index'))
+const About = lazy(() => import('@/about/index'))
+const Example = lazy(() => import('@/example'))
+const Permissions = lazy(() => import('@/permissions'))
+const Statistic = lazy(() => import('@/statistics'))
+const Steer = lazy(() => import('@/steer'))
+const LoginComp = lazy(() => import('@/login/login'))
+const Search = lazy(() => import('@/comp/search'))
+const Card = lazy(() => import('@/comp/card'))
+const Bar = lazy(() => import('@/comp/bar'))
+const Selector = lazy(() => import('@/comp/selector'))
+const NotFound = lazy(() => import('@/notFound'))
+const TextDemo = lazy(() => import('@component/textDemo/primaryText'))
 
 const routes = [
 	{

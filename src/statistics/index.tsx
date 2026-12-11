@@ -31,10 +31,10 @@ import "./index.scss"
 import Visualization3DBar from "./visualization3DBar"
 import Visualization3DPictorialBar from "./visualization3DPictorialBar"
 
-const echartBGBar = "/asset/image/bg-bar.gif" 
+const echartBGBar = "/asset/image/bg-bar.webp" 
 const echartBG = "/asset/image/statistic/bg.png" 
-const pinion = "/asset/image/statistic/pinion.gif"
-const circle2 = "/asset/image/statistic/circle-2.gif"
+const pinion = "/asset/image/statistic/pinion.webp"
+const circle2 = "/asset/image/statistic/circle-2.webp"
 const bottom3 = "/asset/image/statistic/bottom3.gif"
 // 放置各种echarts图
 const Statistic = memo(() => {
