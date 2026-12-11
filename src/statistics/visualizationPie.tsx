@@ -16,12 +16,12 @@ interface IVSAnnular {
 
 const imgBorder =  "/asset/image/statistic/bar-wrap.png"
 const gear = "/asset/image/statistic/gear.png"
-var chart; // 用来判断echart是否初始化过
+let chart; // 用来判断echart是否初始化过
 
 const VisualizationPie = memo<IVSAnnular>((props) => {
   const { width, echarts } = props 
   const mychartRef = useRef(null)
-  let data = [
+  const data = [
     {value: 40, color: "#0099FF", name: '内存'},
     {value: 50, color: "#9933FF", name: '存储'},
   ] 

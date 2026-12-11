@@ -10,7 +10,7 @@ const TextDemo = () => {
   useEffect(() => {
     if (!boxRef.current && !isRender) return
     console.log('boxRef.current.innerText', boxRef.current.innerText)
-    let curText = boxRef.current.innerText
+    const curText = boxRef.current.innerText
     const matches: string[] = curText.match(reg)
     const newMatch = matches.map(item => {
       if(item[0] === "#") {

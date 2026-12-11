@@ -14,12 +14,12 @@ interface IVSLine {
 }
 
 const imgBorder =  "/asset/image/statistic/bar-wrap.png"
-var chart; // 用来判断echart是否初始化过
+let chart; // 用来判断echart是否初始化过
 
 const VisualizationLine = memo<IVSLine>((props) => {
   const { width, echarts } = props 
   const mychartRef = useRef(null)
-  let currentIndex = useRef<number>(-1)
+  const currentIndex = useRef<number>(-1)
 
   const monthList = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August','September','October','November','December']
   
@@ -102,7 +102,7 @@ const VisualizationLine = memo<IVSLine>((props) => {
 
     // 动态展示提示框
     const updateCurrentTip = () => {
-      let len = option.series[0].data.length
+      const len = option.series[0].data.length
 
       chart.dispatchAction({ // 取消之前的高亮
         type: 'downplay',
@@ -126,7 +126,7 @@ const VisualizationLine = memo<IVSLine>((props) => {
     }
 
 
-    let timer = setInterval(function() {
+    const timer = setInterval(function() {
       updateCurrentTip()
     }, 3000);
     

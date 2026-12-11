@@ -44,17 +44,17 @@ const LoveImg = memo((props: ILoveImgProps) => {
 	useEffect(() => {
 		const len = gridList.length // 方格长度
 		const line_num = len / nums // 获取方格行数
-		let fillList = [] // 获取要渲染的格子的位置信息
+		const fillList = [] // 获取要渲染的格子的位置信息
 		let m = 2 // 第一行左右两边各渲染的格子数
 
 		for (let i = 1; i < line_num - 1; i++) {
-			let avg = i * nums + Math.floor(nums / 2) // 每行的中间值
-			let n = Math.floor((avg - i * nums - m) / 2) // 中间不填色的格子(包括中间值)
+			const avg = i * nums + Math.floor(nums / 2) // 每行的中间值
+			const n = Math.floor((avg - i * nums - m) / 2) // 中间不填色的格子(包括中间值)
 			if (n > 0) {
 				// 当n>0,代表处于凹陷的行数，分两段渲染，当n<=0时渲染倒三角
-				let left = avg - n - m, // 渲染的起始位置
+				const left = avg - n - m, // 渲染的起始位置
 					right = avg + n // 渲染的结束位置
-				let color = [
+				const color = [
 					{
 						start: left,
 						end: left + m,
@@ -66,7 +66,7 @@ const LoveImg = memo((props: ILoveImgProps) => {
 				]
 				fillList.push(...color)
 			} else {
-				let color = {
+				const color = {
 					start: i * nums - n,
 					end: (i + 1) * nums + n,
 				}

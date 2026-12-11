@@ -37,7 +37,7 @@ const DragList = memo(() => {
     console.log("拖拽结束",e)
     e.target.classList.remove('bg-2')
     list.forEach((item, dex) => {
-      let val = list[index]
+      const val = list[index]
       if( dex === changeIndex) {
         list[index] = item
         list[ changeIndex] = val

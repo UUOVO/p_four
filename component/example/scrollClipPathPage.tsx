@@ -58,7 +58,7 @@ const ScrollClipPathPage = memo(() => {
 				<h2> の front nest of the goat</h2>
 				<p>
 					This piece of code is a simple static webpage design that showcases a
-					page called "山羊の前端小窝". In this 800-word summary, I will provide
+					page called 「山羊の前端小窝」. In this 800-word summary, I will provide
 					an overview of the code. The code begins with the HTML5 DOCTYPE
 					declaration, ensuring that the browser correctly parses and displays
 					the webpage content. It then defines the structure of the HTML
@@ -71,7 +71,7 @@ const ScrollClipPathPage = memo(() => {
 				<h2> の front nest of the goat</h2>
 				<p>
 					This piece of code is a simple static webpage design that showcases a
-					page called "山羊の前端小窝". In this 800-word summary, I will provide
+					page called 「山羊の前端小窝」. In this 800-word summary, I will provide
 					an overview of the code. The code begins with the HTML5 DOCTYPE
 					declaration, ensuring that the browser correctly parses and displays
 					the webpage content. It then defines the structure of the HTML
@@ -84,7 +84,7 @@ const ScrollClipPathPage = memo(() => {
 				<h2> の front nest of the goat</h2>
 				<p>
 					This piece of code is a simple static webpage design that showcases a
-					page called "山羊の前端小窝". In this 800-word summary, I will provide
+					page called 「山羊の前端小窝」. In this 800-word summary, I will provide
 					an overview of the code. The code begins with the HTML5 DOCTYPE
 					declaration, ensuring that the browser correctly parses and displays
 					the webpage content. It then defines the structure of the HTML

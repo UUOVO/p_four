@@ -96,7 +96,7 @@ const Crush = memo(() => {
 	const hasChange = (x: number, y: number) => {
 		const n = randList.length - 1
 		const currentColor = randList[x][y].color
-		let num = {
+		const num = {
 			left: 0,
 			right: 0,
 			top: 0,

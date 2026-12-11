@@ -18,7 +18,7 @@ interface IVSBoalAxis {
 }
 
 const imgBorder =  "/asset/image/statistic/bar-wrap.png"
-var chart; // 用来判断echart是否初始化过
+let chart; // 用来判断echart是否初始化过
 
 const VisualizationDoalAxis = memo<IVSBoalAxis>((props) => {
   const mychartRef = useRef(null)
@@ -208,7 +208,7 @@ const VisualizationDoalAxis = memo<IVSBoalAxis>((props) => {
           },
           itemStyle: {
             color: (res) => { // 组件每个柱体和label的颜色，因为不是常规的颜色，导致label里的字体颜色不能映射
-              let _color = {
+              const _color = {
                 type: 'linear',
                 x: 0,
                 y: 1,
@@ -245,7 +245,7 @@ const VisualizationDoalAxis = memo<IVSBoalAxis>((props) => {
           },
           itemStyle: {
             color: (res) => { // 组件每个柱体和label的颜色，因为不是常规的颜色，导致label里的字体颜色不能映射
-              let _color = {
+              const _color = {
                 type: 'linear',
                 x: 0,
                 y: 1,

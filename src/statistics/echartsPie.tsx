@@ -5,7 +5,7 @@ interface IPie {
   echarts: any
 }
 
-var chart; // 用来判断echart是否初始化过
+let chart; // 用来判断echart是否初始化过
 const EchartsPie = memo((props: IPie) => {
   const { echarts } = props
   const pieCharts = useRef(null)

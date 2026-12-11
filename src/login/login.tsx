@@ -36,7 +36,7 @@ const LoginComp = memo(() => {
 			navigate('/home')
 		}
 		if (clickLogin) {
-			let timer = setTimeout(() => {
+			const timer = setTimeout(() => {
 				setClickLogin(!clickLogin)
 			}, 6900)
 			return () => {
@@ -89,10 +89,9 @@ const LoginComp = memo(() => {
 									ghost
 									type='dashed'
 									htmlType='submit'
-									styles={{
-										defaultGhostColor: '#000000',
-										defaultHoverBorderColor: '#1d953f',
-										defaultHoverColor: '#1d953f',
+									style={{
+										color: '#000000',
+										borderColor: '#1d953f',
 									}}
 								>
 									Login

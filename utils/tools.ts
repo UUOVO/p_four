@@ -2,7 +2,7 @@ import { randomColor } from 'randomColor'
 
 // 烟花的随机位置
 export const fire = (num: number) => {
-	let _list = []
+	const _list = []
 	for (let i = 0; i < num; i++) {
 		_list.push({
 			x: Math.floor((50 * i) / 10 + 1),

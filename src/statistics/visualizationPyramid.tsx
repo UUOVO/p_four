@@ -21,13 +21,13 @@ interface IVSAnnular {
 
 const imgBorder = '/asset/image/statistic/bar-wrap.png'
 let timer: number | null = null
-var chart; // 用来判断echart是否初始化过
+let chart; // 用来判断echart是否初始化过
 
 const VisualizationPyramid = memo<IVSAnnular>((props) => {
 	let index = 0
 	const { width,echarts } = props
 	const mychartRef = useRef(null)
-	let data = [
+	const data = [
 		{type: '一类',arr:[118, 128, 220, 54, 195, 131, 150, 39, 11, 40, 23, 51, 45, 88]},
 		{type: '二类',arr:[136, 159, 205, 41, 306, 7, 77, 101, 24, 34, 8, 15, 14, 9]},
 		{type: '三类',arr:[124, 145, 261, 54, 195, 131, 150, 39, 11, 40, 23, 51, 45, 88]},
@@ -50,9 +50,9 @@ const VisualizationPyramid = memo<IVSAnnular>((props) => {
 				height: 300,
 			}
 		)
-		let initL = 26
-		let lineLen = 205
-		let graphic: any[] = getGraphic(data, initL, lineLen)
+		const initL = 26
+		const lineLen = 205
+		const graphic: any[] = getGraphic(data, initL, lineLen)
 
 		let option: any = {
 			title: {
@@ -143,7 +143,7 @@ const VisualizationPyramid = memo<IVSAnnular>((props) => {
 
 		// 更新轮播条的定时事件
 		const updateAnimation = () => {
-			timer && clearInterval(timer)
+			if (timer) clearInterval(timer)
 			timer = setInterval(() => {
 				if (index >= data.length) index = 0
 				option = progressToggle(option, index, data)

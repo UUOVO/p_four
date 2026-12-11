@@ -18,8 +18,8 @@ interface IVSSeamlessScroll {
 const imgBorder =  "/asset/image/statistic/bar-wrap.png"
 const VisualizationSeamlessScroll = memo<IVSSeamlessScroll>((props) => {
   const { width } = props
-  let scrollRef = useRef(null) // 滚动区域的ref
-  let fillScrollRef = useRef(null) // 单条数据的ref
+  const scrollRef = useRef(null) // 滚动区域的ref
+  const fillScrollRef = useRef(null) // 单条数据的ref
   const [autoScroolFlag, setAutoScrollFlag] = useState(true) // 判断要不要滚动
   const [isAutoScroll, setIsAutoScroll] = useState(true) // 判断鼠标移入要不要停止
 
@@ -82,7 +82,7 @@ const VisualizationSeamlessScroll = memo<IVSSeamlessScroll>((props) => {
     setAutoScrollFlag(scrollRef.current.scrollHeight > scrollRef.current.clientHeight) // 说明数据超过滚动容器可以滚动，否则不滚动
     if(!autoScroolFlag) return
 
-    let timer = setInterval(() => {
+    const timer = setInterval(() => {
       if(scrollRef.current.scrollTop <= scrollRef.current.clientHeight *2 +singleHeight+6) { //当scrollTop > 容器的高度,并让列表的最后一条滚到顶部的高度，让scrollTop=0，可实现循环, 要丝滑还是要手动调整一下
         scrollRef.current.scrollTop += isAutoScroll ? 1 : 0
       }else {

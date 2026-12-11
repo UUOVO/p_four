@@ -37,17 +37,21 @@ const PageLayout = memo((props: ILayoutProps) => {
 			'backdrop-blur-2xl',
 			'backdrop-blur-3xl',
 		]
-		let data = filterClass
+		const data = filterClass
 
 		switch (index) {
 			case 0:
 				data.blur = blurChoose[value / 10]
+			// falls through
 			case 1:
 				data.brightness = `backdrop-brightness-${value}`
+			// falls through
 			case 2:
 				data.grayscale = `backdrop-grayscale${value || '-0'}`
+			// falls through
 			case 3:
 				data.opacity = `opacity-${value}`
+			// falls through
 			case 4:
 				data.contrast = `backdrop-contrast-${value}`
 				break

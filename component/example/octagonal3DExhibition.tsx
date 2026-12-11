@@ -7,8 +7,8 @@ import "./index.scss"
 gsap.registerPlugin(Draggable)
 const Octagonal = memo(() => {
 	useLayoutEffect(() => {
-		let images = gsap.utils.toArray('.octangonal-item ') as Element[]
-		let dragDistancePerRotation = 1000,
+		const images = gsap.utils.toArray('.octangonal-item ') as Element[]
+		const dragDistancePerRotation = 1000,
 			radius = 400, // 旋转的半径
 			proxy = document.createElement('div'),
 			progressWrap = gsap.utils.wrap(0, 1), // 返回给定索引之后的范围中数字的下一项，超出最大值时回到开头，超出最小值回到结尾
@@ -24,8 +24,9 @@ const Octagonal = memo(() => {
 					repeat: -1,
 					transformOrigin: '50% 50%' + -radius + 'px',
 				}
-			),
-			startProgress
+			)
+		// 拖动时会重新赋值，不能用 const
+		let startProgress: number | undefined
 
 		Draggable.create(proxy, {
 			trigger: '.octangonal',
@@ -51,7 +52,7 @@ const Octagonal = memo(() => {
 
 		function updateRotation() {
 			// this 指向Draggable实例
-			let p = startProgress + (this.startX - this.x) / dragDistancePerRotation
+			const p = startProgress + (this.startX - this.x) / dragDistancePerRotation
 			spin.progress(progressWrap(p))
 		}
 

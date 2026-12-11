@@ -129,11 +129,11 @@ const Steer = memo(() => {
 			setData([...data])
 			setIsShow(false)
 		} else {
-			let obj = {}
+			const obj = {}
 			for (const [key, value] of Object.entries(values)) {
 				if (value) obj[key] = value
 			}
-			let _data = data.map((item) => {
+			const _data = data.map((item) => {
 				if (item.key === editData.key) {
 					item = { ...editData, ...obj }
 				}
@@ -152,8 +152,8 @@ const Steer = memo(() => {
 	// 调用window.print()后打印页面一直在loading没有数据
 	// 打印前
 	const onbeforeprint = () => {
-		let newStr = document.getElementById('printcontent').innerHTML
-		let oldStr = document.body.innerHTML // 点击表格铺满全屏，无法操作其它的，原因newStr和oldStr写反
+		const newStr = document.getElementById('printcontent').innerHTML
+		const oldStr = document.body.innerHTML // 点击表格铺满全屏，无法操作其它的，原因newStr和oldStr写反
 		document.body.innerHTML = newStr
 		window.print()
 		window.document.body.innerHTML = oldStr

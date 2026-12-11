@@ -16,7 +16,7 @@ const Login = memo(() => {
 	}, [navigate])
 
 	useLayoutEffect(() => {
-		let ctx = gsap.context(() => {
+		const ctx = gsap.context(() => {
 			const tl = gsap.timeline()
 			// .from()  从透明度到不透明度
 			// .to()  从不透明度到透明度

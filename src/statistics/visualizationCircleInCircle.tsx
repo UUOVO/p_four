@@ -19,7 +19,7 @@ interface IVSAnnular {
   echarts: any
 }
 
-var chart; // 用来判断echart是否初始化过
+let chart; // 用来判断echart是否初始化过
 const imgBorder = '/asset/image/statistic/bar-wrap.png'
 const VisualizationCircleInCircle = memo<IVSAnnular>((props) => {
   const { width, echarts } = props 

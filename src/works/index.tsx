@@ -70,7 +70,7 @@ const workGroups: WorkGroup[] = [
 			},
 			{
 				title: '分页器',
-				desc: '自定义分页器，支持页码切换与选中态。',
+				desc: '手写分页组件：受控/非受控、页码省略、每页条数切换与快速跳页。',
 				path: '/comp/selector',
 			},
 		],

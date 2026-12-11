@@ -19,13 +19,13 @@ interface IVSAnnular {
   echarts: any
 }
 
-var chart; // 用来判断echart是否初始化过
+let chart; // 用来判断echart是否初始化过
 const imgBorder = '/asset/image/statistic/bar-wrap.png'
 const VisualizationAnnular = memo<IVSAnnular>((props) => {
   const { width, echarts } = props 
   const mychartRef = useRef(null)
 
-  let data = [
+  const data = [
     {value: 60, color: "#FF9933",name: '2017年', itemStyle:{color: '#FF9933'}},
     {value: 20, color: "#DDCC00",name: '2018年', itemStyle:{color: "#DDCC00"}},
     {value: 30, color: "#FFFF33",name: '2019年', itemStyle:{color: "#FFFF33"}},
@@ -36,7 +36,7 @@ const VisualizationAnnular = memo<IVSAnnular>((props) => {
     {value: 150, color: "#3300FF",name: '2024年', itemStyle:{color: "#3300FF"}}
   ] 
 
-  let seriesList = []
+  const seriesList = []
 
   data.forEach(item => {
       seriesList.push({

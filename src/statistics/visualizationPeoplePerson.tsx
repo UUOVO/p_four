@@ -14,12 +14,12 @@ interface IVSAnnular {
 
 const imgBorder = '/asset/image/statistic/bar-wrap.png'
 const people = "/asset/image/statistic/people.png"
-var chart; // 用来判断echart是否初始化过
+let chart; // 用来判断echart是否初始化过
 
 const VisualizationPeoplePerson = memo<IVSAnnular>((props) => {
   const { width, echarts } = props 
   const mychartRef = useRef(null)
-  let data = [
+  const data = [
     {name: '前端工程师', x: -400, y: 1200},
     {name: '后端工程师', x: -700, y: 600},
     {name: '网页设计师', x: -500, y: 200},

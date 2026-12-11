@@ -11,9 +11,9 @@ const PlaneEnemyBullet = memo(() => {
   const [isEnd, setIsEnd] = useState(false)
   // 控制飞机的移动
   const [isLeft, setIsLeft] = useState(false)
-  let [isTop, setIsTop] = useState(false)
-  let [isRight, setIsRight] = useState(false)
-  let [isBottom, setIsBottom] = useState(false)
+  const [isTop, setIsTop] = useState(false)
+  const [isRight, setIsRight] = useState(false)
+  const [isBottom, setIsBottom] = useState(false)
   const [enemyList, setEnemyList] = useState([])
   const [bulletList, setBulletList] = useState([])
   // 开始游戏
@@ -29,15 +29,15 @@ const PlaneEnemyBullet = memo(() => {
   // 碰撞检测
   const isCrash = (a, b) => {
     if (!b) return
-    let a_left = a.offsetLeft
-    let a_top = a.offsetTop
-    let a_right = a_left + a.offsetWidth
-    let a_bottom = a_top + a.offsetHeight
+    const a_left = a.offsetLeft
+    const a_top = a.offsetTop
+    const a_right = a_left + a.offsetWidth
+    const a_bottom = a_top + a.offsetHeight
 
-    let b_left = b.offsetLeft
-    let b_top = b.offsetTop
-    let b_right = b_left + b.offsetWidth
-    let b_bottom = b_top + b.offsetHeight
+    const b_left = b.offsetLeft
+    const b_top = b.offsetTop
+    const b_right = b_left + b.offsetWidth
+    const b_bottom = b_top + b.offsetHeight
 
     if (b_right < a_left || b_bottom < a_top || a_right < b_left || a_bottom < b_top) {
       // 不碰撞
@@ -192,7 +192,7 @@ const PlaneEnemyBullet = memo(() => {
       }
     }
 
-    let timer = setInterval(() => {
+    const timer = setInterval(() => {
       if (isHidden) {
         planeMove()
         enemyMove()

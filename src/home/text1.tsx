@@ -1,6 +1,6 @@
 import { forwardRef, useImperativeHandle, useState } from 'react'
 
-interface ChildProp {}
+type ChildProp = Record<string, never>
 
 export interface ChildRef {
 	change: () => void

@@ -7,13 +7,13 @@ gsap.registerPlugin(Observer)
 const ObserverLay = memo(() => {
 	const drag = useRef(null)
 	useLayoutEffect(() => {
-		let ctx = gsap.context(() => {
-			let sections = document.querySelectorAll('section'),
+		const ctx = gsap.context(() => {
+			const sections = document.querySelectorAll('section'),
 				images = document.querySelectorAll('#bg'),
 				outerWrappers = gsap.utils.toArray('#outer'),
 				innerWrappers = gsap.utils.toArray('#inner'),
-				currentIndex = -1,
-				wrap = gsap.utils.wrap(0, sections.length - 1), // 关于不能循环往复的问题，数组的长度拿多了
+				wrap = gsap.utils.wrap(0, sections.length - 1) // 关于不能循环往复的问题，数组的长度拿多了
+			let currentIndex = -1,
 				animating = false
 
 			gsap.set(outerWrappers, { yPercent: 100 })
@@ -23,7 +23,7 @@ const ObserverLay = memo(() => {
 				// 切屏
 				index = wrap(index) // 限制了范围
 				animating = true
-				let fromTop = direction === -1, // 向下滚
+				const fromTop = direction === -1, // 向下滚
 					tl = gsap.timeline({
 						defaults: { duration: 1.25, ease: 'power1.inOut' },
 						onComplete: () => (animating = false),

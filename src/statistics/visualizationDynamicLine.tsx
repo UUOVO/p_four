@@ -11,22 +11,22 @@ interface IVSLine {
   echarts: any
 }
 const imgBorder =  "/asset/image/statistic/bar-wrap.png"
-var chart; // 用来判断echart是否初始化过
+let chart; // 用来判断echart是否初始化过
 
 const VisualizationDynamicLine = memo<IVSLine>((props) => {
   const { width, echarts } = props 
   const mychartRef = useRef(null)
-  let time = new Date('2025-5-2')
+  const time = new Date('2025-5-2')
 
   const monthList: string[] = ['2025-01-01','2025-02-01','2025-03-01','2025-04-01','2025-05-01']
-  let data: number[] = [1000,200,500,600,1100]
+  const data: number[] = [1000,200,500,600,1100]
 
   
   // 效果，每天更新一点点，并且向monthList添加每天的数据
   const updateCurrentTip = () => {
     data.push(Math.floor(Math.random()*100))
     time.setDate(time.getDate() + 1)
-    let timeStr = time.toISOString().split('T')[0]
+    const timeStr = time.toISOString().split('T')[0]
     const date = new Date(timeStr).getDate()
     if(date === 1) {
       monthList.push(timeStr)
@@ -116,7 +116,7 @@ const VisualizationDynamicLine = memo<IVSLine>((props) => {
     }
     
     chart.setOption(option)
-    let timer = setInterval(function() {
+    const timer = setInterval(function() {
       updateCurrentTip()
       chart.setOption(option)
     }, 200);

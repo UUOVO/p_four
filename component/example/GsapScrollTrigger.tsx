@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger)
 const GsapScrollTrigger = memo(() => {
 	const comp = useRef(null)
 	useLayoutEffect(() => {
-		let ctx = gsap.context(() => {
+		const ctx = gsap.context(() => {
 			const boxes = gsap.utils.toArray(['#box1', '#box2', '#box3']) // 相当于["#box1","#box2","#box3"]
 			boxes.forEach((box: HTMLElement) =>
 				gsap.to(box, {

@@ -13,7 +13,7 @@ interface IVSPictorialBar {
 }
 
 const imgBorder =  "/asset/image/statistic/bar-wrap.png"
-var chart; // 用来判断echart是否初始化过
+let chart; // 用来判断echart是否初始化过
 
 const VisualizationPictorialBar = memo<IVSPictorialBar>((props) => {
   const { width, echarts } = props

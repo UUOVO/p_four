@@ -22,13 +22,13 @@ interface IVSAnnular {
 
 const imgBorder = '/asset/image/statistic/bar-wrap.png'
 let timer: number | null = null
-var chart; // 用来判断echart是否初始化过
+let chart; // 用来判断echart是否初始化过
 
 const VisualizationPieANDBar = memo<IVSAnnular>((props) => {
 	let index = 0
 	const { width,echarts } = props
 	const mychartRef = useRef(null)
-	let data = [
+	const data = [
 		{
 			type: '2019',
 			arr: [
@@ -83,9 +83,9 @@ const VisualizationPieANDBar = memo<IVSAnnular>((props) => {
 			}
 		)
 
-		let initL = 26
-		let lineLen = 133
-		let graphic: any[] = getGraphic(data, initL, lineLen)
+		const initL = 26
+		const lineLen = 133
+		const graphic: any[] = getGraphic(data, initL, lineLen)
 
 
 		let option: any = {
@@ -206,7 +206,7 @@ const VisualizationPieANDBar = memo<IVSAnnular>((props) => {
 
 		// 更新轮播条的定时事件
 		const updateAnimation = () => {
-			timer && clearInterval(timer)
+			if (timer) clearInterval(timer)
 			timer = setInterval(() => {
 				if (index >= data.length) index = 0
 				option = progressToggle(option, index, data)

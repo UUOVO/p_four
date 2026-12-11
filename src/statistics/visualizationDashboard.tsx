@@ -15,7 +15,7 @@ interface IVSAnnular {
   echarts: any
 }
 
-var chart; // 用来判断echart是否初始化过
+let chart; // 用来判断echart是否初始化过
 const imgBorder = '/asset/image/statistic/bar-wrap.png'
 
 const VisualizationDashboard = memo<IVSAnnular>((props) => {
@@ -117,7 +117,7 @@ const VisualizationDashboard = memo<IVSAnnular>((props) => {
     }
     
     chart.setOption(option)
-    let timer = setInterval(function () {
+    const timer = setInterval(function () {
       chart.setOption({
         series: [
           {

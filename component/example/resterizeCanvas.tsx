@@ -711,10 +711,10 @@ const ResterizeCanvas = memo<CanvasProps>((props) => {
 		const ctx = canvas.getContext('2d')
 		const points = []
 
-		let img = new Image()
+		const img = new Image()
 		img.src = rasterizeImg ? rasterizeImg : '/asset/image/test.png'
 
-		let w = 1000
+		const w = 1000
 		let h = 0
 		img.onload = () => {
 			h = (w / img.width) * img.height
@@ -722,7 +722,7 @@ const ResterizeCanvas = memo<CanvasProps>((props) => {
 
 			for (let i = 0; i <= w - 10; i += size + 3) {
 				for (let j = 0; j <= h - 10; j += size + 3) {
-					let color = ctx.getImageData(i, j, size, size).data
+					const color = ctx.getImageData(i, j, size, size).data
 					let count = 0
 					for (let x = 0; x < color.length; x += 4) {
 						// getImageData()以数组的方式存储了四个参数分别是 红、绿、蓝、Alpha

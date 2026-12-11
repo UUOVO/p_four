@@ -9,13 +9,13 @@ interface IVSAnnular {
   echarts: any
 }
 
-var chart; // 用来判断echart是否初始化过
+let chart; // 用来判断echart是否初始化过
 const imgBorder = '/asset/image/statistic/bar-wrap.png'
 
 const VisualizationCirclePie = memo<IVSAnnular>((props) => {
   const { width, echarts } = props 
   const mychartRef = useRef(null)
-  let data = [
+  const data = [
     {value: 40, color: "green"},
     {value: 90, color: "pink"},
     {value: 50, color: "orange"},

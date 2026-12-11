@@ -12,11 +12,11 @@ interface IVSAnnular {
 }
 
 const imgBorder = '/asset/image/statistic/bar-wrap.png'
-var chart; // 用来判断echart是否初始化过
+let chart; // 用来判断echart是否初始化过
 const VisualizationRadar = memo<IVSAnnular>((props) => {
   const { width, echarts } = props 
   const mychartRef = useRef(null)
-  let data = [
+  const data = [
     {value: [ 1000,13623,15000,25863,36956,12543],areaStyle: {
       color: 'rgba(255, 228, 52, 0.6)'
     }},

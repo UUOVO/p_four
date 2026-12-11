@@ -54,7 +54,7 @@ export const getGraphic = (
 	initL: number,
 	lineLen: number
 ) => {
-	let _graphic = []
+	const _graphic = []
 	for (let i = 0; i < data.length; i++) {
 		if (!_graphic.length) {
 			_graphic.push({

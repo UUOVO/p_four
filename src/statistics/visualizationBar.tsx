@@ -40,13 +40,13 @@ interface IVSBar {
   echarts: any
 }
 
-var chart; // 用来判断echart是否初始化过
+let chart; // 用来判断echart是否初始化过
 const imgBorder = '/asset/image/statistic/bar-wrap.png'
 
 const VisualizationBar = memo<IVSBar>((props) => {
 
   const mychartRef = useRef(null)
-  let currentIndex = useRef<number>(-1)
+  const currentIndex = useRef<number>(-1)
   const { width,echarts } = props
 
   const weekList = ['JS', 'TS', 'REACT', 'VUE', 'NODE', 'CSS', 'HTML']
@@ -117,7 +117,7 @@ const VisualizationBar = memo<IVSBar>((props) => {
       (b.value + b.test1 + b.test2) - (a.value + a.test1 + a.test2))
     
     data.forEach((item,index) => {
-      let sortIndex = _data.findIndex(ele => ele.color === item.color)
+      const sortIndex = _data.findIndex(ele => ele.color === item.color)
       data2[index].sortIndex = sortIndex
     })
   }
@@ -246,7 +246,7 @@ const VisualizationBar = memo<IVSBar>((props) => {
             borderWidth:1,
             shadowBlur:0,
             color: (res) => { // 组件每个柱体和label的颜色，因为不是常规的颜色，导致label里的字体颜色不能映射
-              let _color = {
+              const _color = {
                 type: 'radial',
                 x: 0.5,
                 y: 0.5,
@@ -318,8 +318,8 @@ const VisualizationBar = memo<IVSBar>((props) => {
 
     // 动态展示提示框
     const updateCurrentTip = () => {
-      let len = option.series[0].data.length
-      let data = option.series[0].data
+      const len = option.series[0].data.length
+      const data = option.series[0].data
       chart.dispatchAction({ // 取消之前的高亮
         type: 'downplay',
         seriesIndex: 0,
@@ -353,7 +353,7 @@ const VisualizationBar = memo<IVSBar>((props) => {
     }
 
 
-    let timer = setInterval(function() {
+    const timer = setInterval(function() {
       // update();    
       updateCurrentTip()
     }, 3000);

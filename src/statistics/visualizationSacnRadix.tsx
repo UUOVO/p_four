@@ -24,11 +24,11 @@ interface IVSAnnular {
 }
 
 const imgBorder =  "/asset/image/statistic/bar-wrap.png"
-var chart; // 用来判断echart是否初始化过
+let chart; // 用来判断echart是否初始化过
 const VisualizationSacnRadix = memo<IVSAnnular>((props) => {
   const { width,echarts } = props 
   const mychartRef = useRef(null)
-  let data = [
+  const data = [
     {value: 60, color: "#FF9933"},
     {value: 20, color: "#DDCC00"},
     {value: 30, color: "#FFFF33"},
@@ -136,7 +136,7 @@ const VisualizationSacnRadix = memo<IVSAnnular>((props) => {
 
     // 处理graphic的数据
     graphicList.forEach((item,index) => {
-      let _graphic = {
+      const _graphic = {
         type: 'group',
         ignore: false,
         z: 60,

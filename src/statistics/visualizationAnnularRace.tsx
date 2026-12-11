@@ -9,7 +9,7 @@ interface IVSAnnular {
   echarts: any
 }
 
-var chart; // 用来判断echart是否初始化过
+let chart; // 用来判断echart是否初始化过
 const imgBorder = '/asset/image/statistic/bar-wrap.png'
 
 const VisualizationAnnularRace = memo<IVSAnnular>((props) => {
@@ -25,7 +25,7 @@ const VisualizationAnnularRace = memo<IVSAnnular>((props) => {
     {value: 460, title: '私有链', color: "#0099FF"},
     {value: 382, title: '公有链', color: "#FF9933"}
   ]
-  let seriesList = []
+  const seriesList = []
   data.forEach((item,index) => {
     legendList[index].name = `${item.title}: ${item.value} (${(item.value/1000)*100}%)`
     legendList[index].textStyle.color = item.color

@@ -30,7 +30,7 @@ interface IVSLine {
 
 const imgBorder =  "/asset/image/statistic/bar-wrap.png"
 const fish = "/asset/image/statistic/fish.png"
-var chart; // 用来判断echarts是否初始化过
+let chart; // 用来判断echarts是否初始化过
 const VisualizationWordClound = memo<IVSLine>((props) => {
   const { width, echarts } = props 
   const mychartRef = useRef(null)
@@ -46,7 +46,7 @@ const VisualizationWordClound = memo<IVSLine>((props) => {
         canvas.height = image.naturalHeight
         canvas.style.width = `${canvas.width / window.devicePixelRatio}px`
         canvas.style.height = `${canvas.height / window.devicePixelRatio}px`
-        let ctx = canvas.getContext('2d', { willReadFrequently: true }); // 设置为true，将图像数据缓存在GPU内存中
+        const ctx = canvas.getContext('2d', { willReadFrequently: true }); // 设置为true，将图像数据缓存在GPU内存中
         if(!ctx) return null
         ctx.drawImage(image,0,0, canvas.width, canvas.height)
         const base64 = canvas.toDataURL("image/png")

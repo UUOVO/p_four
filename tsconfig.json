@@ -1,17 +1,29 @@
 {
   "compilerOptions": {
-    "jsx": "preserve",
+    "target": "ES2020",
+    "lib": ["DOM", "DOM.Iterable", "ES2020"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "skipLibCheck": true,
+    "strict": false,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "forceConsistentCasingInFileNames": true,
+    "experimentalDecorators": true,
     "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*",],
-      "@component/*":["component/*"],
+      "@/*": ["src/*"],
+      "@component/*": ["component/*"],
       "@utils/*": ["utils/*"],
       "@asset/*": ["public/asset/*"],
       "@store/*": ["store/*"],
       "@route/*": ["routes/*"],
-      "@env/*": ["env/*"],
-    },
-    "allowSyntheticDefaultImports": true,
-    "experimentalDecorators": true
-  }
+      "@env/*": ["env/*"]
+    }
+  },
+  "include": ["index.tsx", "src", "component", "store", "routes", "env", "utils", "tests"],
+  "exclude": ["node_modules", "dist", "public"]
 }

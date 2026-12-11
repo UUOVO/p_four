@@ -52,9 +52,9 @@ const CircleShow = memo<circleShowProps>((props) => {
     // 运动的弧度数
     const distance = (speed * Math.PI) / 180
     const _box = box.map((item, index) => {
-      item.img = `/asset/image/box${index + 1}.jpg`,
-        item.left = Math.sin(rad * index + distance) * radius + dotLeft - 140 / 2,
-        item.top = Math.cos(rad * index + distance) * radius + dotTop - 200 / 2
+      item.img = `/asset/image/box${index + 1}.jpg`
+      item.left = Math.sin(rad * index + distance) * radius + dotLeft - 140 / 2
+      item.top = Math.cos(rad * index + distance) * radius + dotTop - 200 / 2
       return item
     })
     setBox(_box)

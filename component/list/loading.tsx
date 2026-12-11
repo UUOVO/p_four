@@ -13,7 +13,7 @@ const Loading = memo((props: LoadingProps) => {
 
   useEffect(() => {
     if (type === 'img') {
-      let timer = setInterval(() => {
+      const timer = setInterval(() => {
         imgRef.current.style.transform = `rotate(${10 * count}deg)`
         setCount(count + 1)
       }, 100)

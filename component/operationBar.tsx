@@ -5,7 +5,7 @@ interface OperationBarProps {
 	icon: string
 	title: string
 	status: string
-	operateList: Array<{ name: string; methods: Function }>
+	operateList: Array<{ name: string; methods: () => void }>
 }
 const OperationBar = memo<OperationBarProps>((props) => {
 	const { icon, title, status, children, operateList } = props
@@ -47,7 +47,7 @@ const OperationBar = memo<OperationBarProps>((props) => {
 							<div
 								key={index}
 								className='text-center my-2'
-								onClick={() => item.methods}
+								onClick={() => item.methods()}
 							>
 								{item.name}
 							</div>

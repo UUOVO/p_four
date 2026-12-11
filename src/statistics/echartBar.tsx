@@ -8,7 +8,7 @@ interface IBar {
   echarts: any
 }
 
-var chart; // 用来判断echart是否初始化过
+let chart; // 用来判断echart是否初始化过
 const EchartBar = memo((props: IBar) => {
   // 获取dom
   // echarts.init 的参数：https://echarts.apache.org/zh/api.html#echarts

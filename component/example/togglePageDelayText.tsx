@@ -6,8 +6,8 @@ const TogglePageDelayText = memo(() => {
 	const comp = useRef(null)
 	const [currentIndex, setCurrentIndex] = useState(0)
 	useLayoutEffect(() => {
-		let ctx = gsap.context(() => {
-			let t1 = gsap.timeline()
+		const ctx = gsap.context(() => {
+			const t1 = gsap.timeline()
 			// 搭配鼠标切换页面，进入页面后获取文本对应的id，延迟显示文本
 			t1.from(`#text-${currentIndex}`, {
 				opacity: 0,
