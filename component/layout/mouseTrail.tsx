@@ -1,8 +1,8 @@
 import { memo, useContext, useEffect, useRef } from 'react'
 import { ThemeContext } from '@store/context'
 
-const TRAIL_LIFE = 380 // 每个拖尾点的存活时间（毫秒）
-const MAX_POINTS = 32 // 拖尾点上限，避免无限增长
+const TRAIL_LIFE = 520 // 每个拖尾点的存活时间（毫秒）
+const MAX_POINTS = 44 // 拖尾点上限，避免无限增长
 
 const MouseTrail = memo(() => {
 	// true: 白天；false：黑夜
@@ -14,9 +14,8 @@ const MouseTrail = memo(() => {
 	useEffect(() => {
 		const canvas = canvasRef.current
 		if (!canvas) return
-		// 触屏设备和减少动效偏好不启用
-		if (window.matchMedia('(pointer: coarse)').matches) return
-		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+		// 仅在完全没有悬停能力的触屏设备上关闭
+		if (window.matchMedia('(hover: none)').matches) return
 
 		const context = canvas.getContext('2d')
 		if (!context) return
@@ -91,6 +90,8 @@ const MouseTrail = memo(() => {
 			const dark = !themeRef.current
 			const rgb = dark ? '168,255,146' : '74,160,90'
 			context.globalCompositeOperation = dark ? 'lighter' : 'source-over'
+			context.lineCap = 'round'
+			context.lineJoin = 'round'
 
 			let minX = Number.POSITIVE_INFINITY
 			let minY = Number.POSITIVE_INFINITY
@@ -101,8 +102,21 @@ const MouseTrail = memo(() => {
 				const point = points[index]
 				point.life -= delta / TRAIL_LIFE
 				if (point.life <= 0) continue
-				const alpha = Math.pow(point.life, 1.5) * (dark ? 0.55 : 0.3)
-				const radius = 1 + point.life * (dark ? 5.5 : 4.5)
+				const alpha = Math.pow(point.life, 1.5) * (dark ? 0.75 : 0.42)
+				const radius = 1.2 + point.life * (dark ? 7 : 5.5)
+
+				// 相邻点连线，形成连续的彗星尾
+				const previous = index > 0 ? points[index - 1] : null
+				if (previous && previous.life > 0) {
+					const lineLife = Math.min(previous.life, point.life)
+					context.beginPath()
+					context.strokeStyle = `rgba(${rgb},${Math.pow(lineLife, 1.5) * (dark ? 0.4 : 0.2)})`
+					context.lineWidth = 0.8 + point.life * (dark ? 6 : 5)
+					context.moveTo(previous.x, previous.y)
+					context.lineTo(point.x, point.y)
+					context.stroke()
+				}
+
 				context.beginPath()
 				context.fillStyle = `rgba(${rgb},${alpha})`
 				context.arc(point.x, point.y, radius, 0, Math.PI * 2)
@@ -126,24 +140,24 @@ const MouseTrail = memo(() => {
 					0,
 					smooth.x,
 					smooth.y,
-					22
+					26
 				)
-				glow.addColorStop(0, `rgba(${rgb},${dark ? 0.32 : 0.18})`)
+				glow.addColorStop(0, `rgba(${rgb},${dark ? 0.42 : 0.26})`)
 				glow.addColorStop(1, `rgba(${rgb},0)`)
 				context.beginPath()
 				context.fillStyle = glow
-				context.arc(smooth.x, smooth.y, 22, 0, Math.PI * 2)
+				context.arc(smooth.x, smooth.y, 26, 0, Math.PI * 2)
 				context.fill()
 
 				context.beginPath()
-				context.fillStyle = `rgba(${rgb},${dark ? 0.9 : 0.65})`
-				context.arc(smooth.x, smooth.y, 2.2, 0, Math.PI * 2)
+				context.fillStyle = `rgba(${rgb},${dark ? 0.95 : 0.75})`
+				context.arc(smooth.x, smooth.y, 2.8, 0, Math.PI * 2)
 				context.fill()
 
-				minX = Math.min(minX, smooth.x - 22)
-				minY = Math.min(minY, smooth.y - 22)
-				maxX = Math.max(maxX, smooth.x + 22)
-				maxY = Math.max(maxY, smooth.y + 22)
+				minX = Math.min(minX, smooth.x - 26)
+				minY = Math.min(minY, smooth.y - 26)
+				maxX = Math.max(maxX, smooth.x + 26)
+				maxY = Math.max(maxY, smooth.y + 26)
 			}
 
 			dirty =
