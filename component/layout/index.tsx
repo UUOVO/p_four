@@ -3,8 +3,7 @@ import { ThemeContext } from '@store/context'
 import { themeFn } from '@env/index'
 import SideColumn from '@component/layout/sideColumn'
 import '../../index.scss'
-import MoveCircle from '@component/layout/moveCircle'
-import MoveStar from '@component/layout/moveStar'
+import MouseTrail from '@component/layout/mouseTrail'
 import AiChat from '@component/aiChat'
 
 interface ILayoutProps {
@@ -87,9 +86,7 @@ const PageLayout = memo((props: ILayoutProps) => {
 				className={`z-0 imgBg ${sunMoon} relative`}
 			>
 				{/* 指针尾随 */}
-				<div className='absolute z-50 flex items-center pointer-events-none'>
-					<MoveCircle />
-				</div>
+				<MouseTrail />
 
 				<div
 					className={`${filterClass.blur} ${filterClass.brightness} ${filterClass.grayscale} ${filterClass.opacity} ${filterClass.contrast} flex`}
