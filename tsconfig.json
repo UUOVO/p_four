@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "jsx": "preserve",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*",],
+      "@component/*":["component/*"],
+      "@utils/*": ["utils/*"],
+      "@asset/*": ["public/asset/*"],
+      "@store/*": ["store/*"],
+      "@route/*": ["routes/*"],
+      "@env/*": ["env/*"],
+    },
+    "allowSyntheticDefaultImports": true,
+    "experimentalDecorators": true
+  }
+}

@@ -1,0 +1,114 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+@import 'tailwindcss/screens';
+
+// 字体
+@import url(http://fonts.font.im/css?family=Merienda+One);
+
+html,
+body {
+	scroll-behavior: smooth;
+}
+
+.gezi:hover {
+	background-color: rgba(204, 116, 204, 0.712);
+	color: white;
+}
+.gezi:active {
+	background-color: black;
+	color: white;
+}
+
+// 以下为修改全局滚动条样式
+*::-webkit-scrollbar {
+	width: 5px; // 纵向滚动条 宽度
+	height: 5px; // 横向滚动条 高度
+}
+
+*::-webkit-scrollbar-thumb {
+	background: rgb(80, 94, 77); // 滑块颜色
+	border-radius: 5px; // 滑块圆角
+}
+
+*::-webkit-scrollbar-thumb:vertical:hover {
+	background: rgba(0, 195, 255);
+}
+
+// 兼容Firefox、IE
+* {
+	scrollbar-width: 5px;
+	scrollbar-base-color: green;
+	scrollbar-track-color: red;
+	scrollbar-arrow-color: blue;
+}
+
+// 解决背景图片全屏铺满自适应
+.imgBg {
+	height: 100%;
+	width: 100%;
+	overflow: hidden;
+	/* 背景图不平铺 */
+	background-repeat: no-repeat !important;
+	/* 当内容高度大于图片高度时，背景图像的位置相对于viewport固定 */
+	background-attachment: fixed !important;
+	/* 让背景图基于容器大小伸缩 */
+	background-size: cover !important;
+	transform: translateZ(0);
+}
+
+// 鼠标移动尾随-Star
+
+@keyframes tail-fade {
+	0% {
+		opacity: 1;
+		width: 20px;
+		height: 20px;
+	}
+	100% {
+		opacity: 0;
+		width: 4px;
+		height: 4px;
+	}
+}
+@keyframes tail-fade-circle {
+	0% {
+		opacity: 1;
+		width: 1rem;
+		height: 2px;
+	}
+	100% {
+		opacity: 0;
+		width: 0.1rem;
+		height: 0.1rem;
+	}
+}
+
+.starry-trail-container {
+	position: relative;
+	width: 100vw;
+	height: 100vh;
+	overflow: hidden;
+}
+
+.star {
+	position: absolute;
+	width: 20px;
+	height: 20px;
+	pointer-events: none;
+	opacity: 1;
+	animation: tail-fade 10s ease-in-out;
+	animation-fill-mode: forwards; // 让动画消失后保持最后一个属性（最后一帧效果不包括transform）
+}
+
+.flower {
+	position: absolute;
+	display: inline-flexbox;
+	width: 1rem;
+	height: 2px;
+	border-radius: 50%;
+	pointer-events: none;
+	opacity: 1;
+	animation: tail-fade-circle 5s ease-in-out;
+	animation-fill-mode: forwards; // 让动画消失后保持最后一个属性（最后一帧效果不包括transform）
+}

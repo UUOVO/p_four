@@ -1,0 +1,28 @@
+// 向左移动到距离右边框200位置
+.animateRight {
+  animation-name: moveRight;
+  animation-duration: 7s;
+}
+// 向右移动到图片的宽度图片消失，显示下面的白底，然后左移动填写
+.animateLeft {
+  animation-name: moveLeft;
+  animation-duration: 7s;
+}
+
+@keyframes moveRight {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(75%);
+  }
+}
+
+@keyframes moveLeft {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}

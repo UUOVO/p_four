@@ -1,0 +1,63 @@
+// 玻璃相关CSS
+// 毛玻璃效果
+.maoboli {
+	overflow: hidden;
+	transition-duration: 0.5s;
+	width: 900px;
+	height: 600px;
+	position: absolute;
+	top: 0;
+	left: 0;
+	backdrop-filter: blur(10px);
+}
+
+// 玻璃反光效果
+.pili {
+	overflow: hidden;
+	transition-duration: 0.5s;
+	width: 900px;
+	height: 600px;
+	position: absolute;
+	top: 0px;
+	left: 0px;
+
+	&::before {
+		content: '';
+		position: absolute;
+		width: 1200px;
+		height: 15px;
+		background-color: rgba(255, 255, 255, 0.7);
+		transform: rotate(-45deg);
+		-webkit-transform: rotate(-45deg);
+		-moz-transform: rotate(-45deg);
+		-ms-transform: rotate(-45deg);
+		-webkit-animation: searchLights 3s ease-in 3s infinite;
+		animation: searchLights 3s ease-in 3s infinite;
+	}
+	@keyframes searchLights {
+		0% {
+			left: -300px;
+			top: -150px;
+		}
+		to {
+			left: 400px;
+			top: 1600px;
+		}
+	}
+}
+
+// 空间上相关CSS
+// 3d图层css
+.imgContainer:hover {
+	& img:nth-child(3) {
+		transform: translate(100px, -100px);
+	}
+	& img:nth-child(2) {
+		transform: translate(50px, -50px);
+		opacity: 0.5;
+	}
+	& img:nth-child(1) {
+		transform: translate(0px, 0px);
+		opacity: 0.2;
+	}
+}

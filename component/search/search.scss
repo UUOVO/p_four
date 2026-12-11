@@ -1,0 +1,18 @@
+.circleText{
+  white-space: nowrap;
+  animation: marqueeColor 12s linear infinite;
+}
+
+@keyframes marqueeColor {
+  0% {
+    color: rgb(0,100,0);
+    transform: translateX(0);
+  }
+  50% {
+    color: rgb(200,0,0);
+  }
+  100% {
+    color: rgb(250,255,150);
+    transform: translateX(100%);
+  }
+}

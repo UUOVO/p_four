@@ -1,0 +1,210 @@
+// 文字雨css
+.text {
+	position: absolute;
+	line-height: 20px;
+	color: #fff;
+	text-shadow: 0 0 5px #fff, 0 0 15px #fff 0 0 30px #fff;
+	-webkit-text-shadow: 0 0 5px #fff, 0 0 15px #fff 0 0 30px #fff;
+	animation: rain 1s linear infinite;
+}
+
+@keyframes rain {
+	0% {
+		transform: translateY(0) scale(1);
+	}
+
+	80% {
+		transform: translateY(230px) scale(1);
+	}
+	// 使雨点落到最下面时回弹10px 后变大并透明消失
+	100% {
+		transform: translateY(220px) scale(1.3);
+		opacity: 0;
+	}
+}
+
+// 旋转圆圈立体展览
+.floorboard {
+	overflow: hidden;
+	.circle-wrap {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		perspective: 1100px;
+		transform-style: preserve-3d;
+
+		img {
+			position: absolute;
+			height: 200px;
+			width: 140px;
+			box-shadow: 0 0 8px #fff;
+			transform-origin: center;
+			-webkit-box-reflect: below 10px
+				linear-gradient(transparent, transparent, #0005); // 倒影渐变
+		}
+		img:hover {
+			box-shadow: 0 0 15px #fffd;
+			-webkit-box-reflect: below 10px
+				linear-gradient(transparent, transparent, #0007);
+		}
+	}
+	.ground {
+		left: calc((100% - 144px) / 2);
+		top: calc((100% - 25px) / 2);
+		background: -webkit-radial-gradient(
+			center center,
+			farthest-side,
+			#9993,
+			transparent
+		);
+		animation: spinRevert 10s infinite;
+		transform: rotate(0deg) scale(1.05, 0.45) translate(0px, 0px)
+			skew(-18deg, 0deg);
+		-webkit-transform: rotate(0deg) scale(1.05, 0.45) translate(0px, 0px)
+			skew(-18deg, 0deg);
+		z-index: -1;
+	}
+}
+
+@keyframes spinRevert {
+	from {
+		-webkit-transform: rotateZ(360deg);
+		transform: rotateZ(360deg);
+	}
+	to {
+		-webkit-transform: rotateZ(0deg);
+		transform: rotateZ(0deg);
+	}
+}
+
+//  滚动时间轴timeline
+.bg::after {
+	content: '';
+	background-color: rgba(#000000, 0.3);
+	z-index: 10;
+}
+
+.timeline::before {
+	content: '';
+	position: absolute;
+	left: 50%;
+	height: 100%;
+	overflow-y: scroll;
+	width: 1px;
+	background-color: white;
+	background-repeat: no-repeat !important;
+	/* 当内容高度大于图片高度时，背景图像的位置相对于viewport固定 */
+	background-attachment: fixed !important;
+	/* 让背景图基于容器大小伸缩 */
+	background-size: cover !important;
+	z-index: 50;
+}
+
+.item:nth-child(even) {
+	align-self: flex-end; // 这个是使item 交错垂直布局
+	display: flex;
+	flex-direction: row-reverse;
+}
+
+// .item:nth-child(even)::before {
+//   // right: auto;
+//   // text-align: left;
+//   // left: calc(100% - 50px);
+//   // padding-left: 0;
+// }
+
+.item:nth-child(even):hover {
+	translate: -100px 50px;
+	z-index: 60;
+}
+
+.mask {
+	position: absolute;
+	text-align: center;
+	color: black;
+	width: 100%;
+	height: 100%;
+	background: rgba(255, 255, 255, 0.7);
+}
+.over {
+	transform: translateZ(0);
+}
+.animation {
+	transition: all 0.6s;
+	cursor: pointer;
+}
+.animation:hover {
+	transform: scale(1.4);
+	translate: 100px 50px;
+	z-index: 60;
+}
+
+@keyframes fade-in {
+	from {
+		display: hidden;
+	}
+	to {
+		display: none;
+	}
+}
+
+// 观察者示例
+.text2 {
+	font-size: clamp(1rem, 5vw, 5rem);
+	letter-spacing: 0.5em;
+	text-align: center;
+	word-break: break-word;
+}
+
+// 八变形展览自动滚动gsap版本
+.octangonal {
+	perspective: 1100px; // 关键透视
+	transform-style: preserve-3d;
+}
+
+/* 菱形相册*/
+
+.line {
+	--size: 100px;
+	display: grid;
+	grid-template-columns: repeat(8, var(--size));
+	grid-auto-rows: var(--size);
+	place-items: start center;
+	gap: 15px;
+	.box {
+		position: relative;
+		width: 130px;
+		height: 130px;
+		grid-column: auto / span 2;
+		transform: rotate(45deg);
+		cursor: pointer;
+		border: 3px solid rgb(255, 226, 226);
+		border-radius: 8px;
+		box-shadow: 5px 5px 5px rgb(213, 224, 209);
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		overflow: hidden;
+	}
+
+	img {
+		transform: rotate(-45deg) scale(1.5);
+	}
+
+	img:hover {
+		transition: 0.6s;
+		transform: rotate(0deg);
+	}
+	// 奇数
+	.box:nth-child(7n-2) {
+		grid-column: 2 / span 2;
+	}
+	.box:hover {
+		transition: 0.6s;
+		transform: rotate(0deg) scale(1.6);
+		z-index: 1;
+	}
+}
+.line:hover img:not(:hover) {
+	filter: brightness(0.5) contrast(0.8);
+}

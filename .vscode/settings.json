@@ -1,0 +1,14 @@
+{
+	"terminal.integrated.defaultProfile.windows": "PowerShell 7",
+	"terminal.integrated.profiles.windows": {
+		"PowerShell 7": {
+			"path": "pwsh.exe",
+			"icon": "terminal-powershell"
+		}
+	},
+
+	"git.ignoreLimitWarning": true,
+	"window.commandCenter": true,
+	"window.openFoldersInNewWindow": false,
+	"prettier.requireConfig": false
+}

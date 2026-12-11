@@ -1,0 +1,45 @@
+.round {
+	position: relative;
+	border-radius: 100%;
+	background: conic-gradient(rgb(0, 119, 255) 70%, rgb(126, 148, 196) 70%);
+	padding: 7px;
+	animation: finiteRotate 6s linear 0s infinite;
+	&::before {
+		content: '';
+		position: absolute;
+		top: 4px;
+		bottom: 4px;
+		left: 4px;
+		right: 4px;
+		background: rgb(0, 71, 153);
+		box-shadow: 0 0px 4px black, inset 0 0 9px white;
+		border-radius: 100%;
+	}
+}
+
+@keyframes finiteRotate {
+	0% {
+		transform: rotateZ(0);
+	}
+	100% {
+		transform: rotateZ(360deg);
+	}
+}
+
+.animationM {
+	animation: finiteRotate 6s linear 0s infinite;
+}
+.animationR {
+	animation: finiteRotate 6s linear 0s infinite reverse;
+}
+//
+.circle1 {
+	width: 15px;
+	height: 15px;
+	background: linear-gradient(#4d6ad0, #ff9d7e);
+	border-radius: 100%;
+}
+
+.circle2 {
+	background: linear-gradient(#7cf7ff, #4b73ff);
+}
