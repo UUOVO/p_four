@@ -1,5 +1,7 @@
 /**sku算法实践 */
-import { memo, useState, useEffect } from 'react'
+import { memo, useState, useEffect, useContext } from 'react'
+import classNames from 'classnames'
+import { ThemeContext } from '@store/context'
 
 // 要有一个函数判断当前选择是否是第三个选项，是就显示当前选项组合的新的库存
 
@@ -551,9 +553,10 @@ const shGdStandardValueList = [
 ]
 
 const SkuAlgorithmn = memo(() => {
+  const theme = useContext(ThemeContext)
   const [skuMap, setskuMap] = useState([]) // 
   const [isLoading, setIsLoading] = useState(true) // 等待数据加载完成
-  const [stock, setStock] = useState(0)
+  const [stock, setStock] = useState<number | null>(null) // null 表示还没选完整
 
   useEffect(() => {
     if (!skuMap.length && isLoading) {
@@ -561,7 +564,7 @@ const SkuAlgorithmn = memo(() => {
       standardDtos.forEach(item => {
         const list = {
           title: item.name, disabled: -1, check: -1, sub: item.standardTypeDtos.map(iitem => {
-            let res = { name: iitem.name, disabled: false }
+            const res = { name: iitem.name, disabled: false }
             return res
           })
         }
@@ -575,92 +578,154 @@ const SkuAlgorithmn = memo(() => {
   })
 
   /**
-   * 列举规格的组合, 并做为判断对应组合结果的基准
-   * @returns list 返会组合好的元素和库存列表
+   * 把原始数据整理成 [规格1, 规格2, 规格3, 规格4, 库存] 的组合表，作为判断基准
    **/
-  const groupSku = () => {
-    const list = shGdStandardValueList.map(item => {
-      let _list = [item.typeId1Name, item.typeId2Name, item.typeId3Name, item.typeId4Name, item.stock]
-      return _list
+  const groupSku = () =>
+    shGdStandardValueList.map((item) => [
+      item.typeId1Name,
+      item.typeId2Name,
+      item.typeId3Name,
+      item.typeId4Name,
+      item.stock,
+    ])
+
+  /**
+   * 判断某个选项是否还有可售组合：
+   * 除当前层外，其余层取「已选中的值」，未选中的层不做限制，
+   * 只要存在一条有库存且与这些值一致的组合，该选项就可选
+   **/
+  const isOptionDisabled = (
+    list: typeof skuMap,
+    layerIndex: number,
+    name: string
+  ) => {
+    const fixed = list.map((item, index) => {
+      if (index === layerIndex) return name
+      return item.check === -1 ? null : item.sub[item.check].name
     })
-    return list
+    return !groupSku().some(
+      (row) =>
+        (row[4] as number) > 0 &&
+        row
+          .slice(0, 4)
+          .every((value, index) => fixed[index] === null || fixed[index] === value)
+    )
   }
 
   /**
-   * 选择sku选项的结果
-   * @params arr 当前页面选择的数组
+   * 按当前选择刷新所有选项的置灰状态，并同步剩余库存
+   * @param list 已经更新过选中项的规格列表
    **/
-  const getStock = (arr: string[]) => {
-    const list = groupSku()
-    list.forEach(item => {
-      if (item[0] == arr[0] && item[1] == arr[1] && item[2] == arr[2] && item[3] == arr[3]) {
-        setStock(item[4] as number)
-      }
-    })
-  }
-
-  /**
-   * 获取当前选项置灰的元素
-   * @param val 当前元素
-   * @returns disabledEleList 返回要置灰元素列表
-   */
-  const handleDisable = (val: string) => {
-    const skugroup = groupSku()
-    // 获取当前元素的不可选范围
-    let noStockList = skugroup.filter(sku => sku.includes(0) && sku.includes(val))
-    let disabledEleList = []
-
-    // 处理元素不可选范围去重
-    noStockList.forEach((item) => {
-      item.forEach(k => {
-        if (k !== val && !disabledEleList.includes(k) && k !== 0) {
-          disabledEleList = [...disabledEleList, k]
-        }
+  const refreshSkuState = (list: typeof skuMap) => {
+    list.forEach((item, layerIndex) => {
+      item.sub.forEach((subItem, subIndex) => {
+        // 已选中的选项保持可点，避免选中态被自己置灰
+        subItem.disabled =
+          item.check !== subIndex &&
+          isOptionDisabled(list, layerIndex, subItem.name)
       })
     })
-    return disabledEleList
+
+    const isChecked = list.every((item) => item.check !== -1) // 判断是否选完
+    if (!isChecked) {
+      setStock(null)
+      return
+    }
+
+    const choseList: string[] = list.map((item) => item.sub[item.check].name)
+    const matched = groupSku().find((row) =>
+      row.slice(0, 4).every((value, index) => value === choseList[index])
+    )
+    setStock(matched ? (matched[4] as number) : 0)
   }
 
   /* 处理当前选择 */
-  const handleCurrentChose = (layerIndex: number, subIndex: number, subItem: string) => {
-    if (skuMap[layerIndex].sub[subIndex].disabled) { // 置灰的不能点
-      skuMap[layerIndex].check = -1
-      return
-    }
-    skuMap[layerIndex].check = subIndex // 判断同层切换
+  const handleCurrentChose = (layerIndex: number, subIndex: number) => {
+    if (skuMap[layerIndex].sub[subIndex].disabled) return // 置灰的不能点
 
-    const disabledEleList = handleDisable(subItem) // 判断当前选项无库存的置灰    
-    console.log(disabledEleList)
-    skuMap.forEach(item => {
-      item.sub.forEach(subItem => {
-        subItem.disabled = disabledEleList.includes(subItem.name)
-        item.check = disabledEleList.includes(subItem.name) ? -1 : item.check  // 处理之前选中，但是在改选项的禁选范围内置灰
-      })
-    })
-
-    const isChecked = skuMap.every(item => item.check !== -1)  // 判断是否选完
-    if (isChecked) {
-      const choseList: string[] = skuMap.map(item => { // 获取选完的元素
-        return item.sub[item.check].name
-      })
-      getStock(choseList) // 获取库存
-    }
-
-    setskuMap([...skuMap])
+    // 深拷贝一份再计算，避免直接改 state 里的对象
+    const next = skuMap.map((item, index) => ({
+      ...item,
+      sub: item.sub.map((subItem) => ({ ...subItem })),
+      check: index === layerIndex ? subIndex : item.check,
+    }))
+    refreshSkuState(next)
+    setskuMap(next)
   }
 
-  return <div>
-    {isLoading && (<div className="w-full h-full">
-      {skuMap.length && skuMap.map((item, index: number) => (<div key={index} className="flex flex-col">
-        <div className="flex-none p-4 w-fit mb-4">{item.title}</div>
-        <div className="flex justify-center w-[700px]">
-          {item.sub.map((subItem, subIndex: number) => <div key={subIndex}
-            className={`p-4 border-solid border-2 mx-4 flex-1 text-center ${subItem.disabled ? 'text-gray-400 border-gray-400' : 'border-black text-black'} ${item.check === subIndex && 'border-15 text-2'}`}
-            onClick={() => handleCurrentChose(index, subIndex, subItem.name)}>{subItem.name}</div>)}
+  const panelCls = theme
+    ? 'border-black/10 bg-white/70 text-gray-800'
+    : 'border-white/15 bg-white/5 text-gray-100'
+  const mutedCls = theme ? 'text-gray-500' : 'text-gray-300'
+
+  // 规格按钮的三种状态：选中 / 可选 / 无库存置灰
+  const getOptionCls = (selected: boolean, disabled: boolean) => {
+    if (disabled) return 'cursor-not-allowed border-dashed opacity-35 border-current'
+    if (selected) {
+      return theme
+        ? 'border-transparent bg-black text-white shadow-sm'
+        : 'border-transparent bg-white text-black shadow-sm'
+    }
+    return theme
+      ? 'border-black/15 bg-white text-gray-700 hover:border-black/50'
+      : 'border-white/20 bg-white/10 text-gray-100 hover:border-white/50'
+  }
+
+  return (
+    <div
+      className={`w-full max-w-[640px] rounded-2xl border ${panelCls} p-[20px] md:p-[28px]`}
+    >
+      <div className="flex flex-wrap items-end justify-between gap-[8px]">
+        <div className="text-[20px]">规格选择</div>
+        <div className={`text-[12px] ${mutedCls}`}>按库存联动置灰</div>
+      </div>
+
+      {isLoading && skuMap.length ? (
+        <div className="mt-[20px] flex flex-col gap-[20px]">
+          {skuMap.map((item, index: number) => (
+            <div key={index} className="flex flex-col gap-[10px]">
+              <div className="flex items-center gap-[10px]">
+                <span className="text-[14px]">{item.title}</span>
+                <span className={`text-[12px] ${mutedCls}`}>
+                  {item.check !== -1 ? item.sub[item.check].name : '未选择'}
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-[10px]">
+                {item.sub.map((subItem, subIndex: number) => {
+                  const selected = item.check === subIndex
+                  return (
+                    <button
+                      key={subIndex}
+                      type="button"
+                      disabled={subItem.disabled && !selected}
+                      aria-pressed={selected}
+                      onClick={() => handleCurrentChose(index, subIndex)}
+                      className={classNames(
+                        'min-w-[76px] rounded-lg border px-[18px] py-[9px] text-[14px] transition',
+                        getOptionCls(selected, subItem.disabled)
+                      )}
+                    >
+                      {subItem.name}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          ))}
         </div>
-      </div>))}
-      <div>剩余库存：{stock || ''}</div>
-    </div>)}
-  </div>
+      ) : null}
+
+      <div
+        className={`mt-[22px] flex items-center justify-between border-t pt-[16px] text-[14px] ${
+          theme ? 'border-black/10' : 'border-white/10'
+        }`}
+      >
+        <span className={mutedCls}>剩余库存</span>
+        <span className="text-[18px] font-medium">
+          {stock === null ? '—' : stock === 0 ? '无货' : `${stock} 件`}
+        </span>
+      </div>
+    </div>
+  )
 })
 export default SkuAlgorithmn
