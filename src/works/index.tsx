@@ -113,7 +113,7 @@ const Works = memo(() => {
 
 	return (
 		<Layout>
-			<div className='px-[32px] pb-[80px]'>
+			<div className='px-[20px] md:px-[32px] pb-[80px]'>
 				<section className='mx-auto max-w-[1100px] pt-[80px]'>
 					<h1 className='text-[44px]'>作品集</h1>
 					<p className={`mt-[16px] max-w-[720px] text-[16px] leading-[30px] ${muted}`}>

@@ -42,6 +42,7 @@ const Statistic = memo(() => {
 		<Layout>
 			<div className='flex flex-col h-screen w-full overflow-scroll' style={{background: `url(${echartBG})`, backgroundSize: '100% 100%'}}>
 				<p className='w-full my-10 text-2xl text-center'>可视化应用</p>
+				<p className='md:hidden text-[12px] opacity-60 px-[16px] text-center'>内容较多，手机端建议横屏或左右滑动查看</p>
 				<div className='w-full flex justify-around my-10 flex-wrap'>
 				<div className='my-10' style={{background: 'rgba(0,0,0,0.4)'}}>
 						{/* 3D金字塔*/}

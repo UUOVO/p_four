@@ -12,7 +12,7 @@ const About = memo(() => {
 
 	return (
 		<Layout>
-			<div className='px-[32px] pb-[80px]'>
+			<div className='px-[20px] md:px-[32px] pb-[80px]'>
 				<section className='mx-auto max-w-[900px] pt-[80px]'>
 					<div className='text-[12px] tracking-[0.4em] opacity-50'>ABOUT ME</div>
 					<h1 className='mt-[20px] text-[44px]'>关于我</h1>

@@ -109,7 +109,7 @@ const PageLayout = memo((props: ILayoutProps) => {
 					<div
 						ref={top}
 						id='top'
-						className="flex-auto flex flex-col h-screen overflow-y-scroll overflow-x-scroll"
+						className="flex-1 min-w-0 flex flex-col h-screen overflow-y-scroll overflow-x-scroll"
 					>
 						{children}
 					</div>

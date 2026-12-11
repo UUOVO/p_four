@@ -6,7 +6,7 @@ import DragList from '@component/example/dragList'
 const Permissions = memo(() => {
 	return (
 		<Layout>
-			<div className='relative px-32 py-16 h-screen'>
+			<div className='relative px-[16px] md:px-32 py-16 h-screen'>
 				{/* 实现三角标 */}
 				{/* <div className='w-[0px] h-[0px] border-l-[15px] border-l-1 border-t-[10px] border-t-transparent border-b-[10px] border-b-transparent' /> */}
 				{/* 心形栅格布局图片渲染 */}

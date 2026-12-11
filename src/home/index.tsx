@@ -15,19 +15,19 @@ const Home = memo(() => {
 
 	return (
 		<Layout>
-			<div className='px-[32px] pb-[80px]'>
+			<div className='px-[20px] md:px-[32px] pb-[80px]'>
 				{/* 个人信息 */}
-				<section className='mx-auto max-w-[1100px] pt-[110px] pb-[60px]'>
+				<section className='mx-auto max-w-[1100px] pt-[80px] md:pt-[110px] pb-[60px]'>
 					<div className='text-[12px] tracking-[0.4em] opacity-50'>
 						PORTFOLIO · FRONTEND ENGINEER
 					</div>
-					<h1 className='mt-[28px] text-[64px] md:text-[96px] leading-[1.05]'>
+					<h1 className='mt-[28px] text-[44px] sm:text-[64px] md:text-[96px] leading-[1.05]'>
 						{profile.name}
 					</h1>
-					<p className='mt-[16px] text-[28px] md:text-[40px] opacity-80'>
+					<p className='mt-[16px] text-[22px] sm:text-[30px] md:text-[40px] opacity-80'>
 						{profile.role}
 					</p>
-					<p className={`mt-[32px] max-w-[760px] text-[18px] leading-[34px] ${muted}`}>
+					<p className={`mt-[32px] max-w-[760px] text-[16px] md:text-[18px] leading-[30px] md:leading-[34px] ${muted}`}>
 						{profile.intro}
 					</p>
 					<div className='mt-[40px] flex flex-wrap items-center gap-[16px]'>

@@ -168,7 +168,7 @@ const Steer = memo(() => {
 
 	return (
 		<Layout>
-			<div className='relative my-auto px-32 py-16'>
+			<div className='relative my-auto px-[16px] md:px-32 py-16'>
 				<div id='printcontent'>
 					<Table
 						rowClassName={rowClassNames}

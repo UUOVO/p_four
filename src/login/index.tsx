@@ -61,13 +61,13 @@ const Login = memo(() => {
 				id='intro1'
 				className='h-screen p-10 bg-gray-50 absolute top-0 left-0 z-10 w-full flex flex-col font-MeriendaOne pl-30 text-center justify-center items-center'
 			>
-				<h1 className='text-8xl mb-10'>学而不厌，诲人不倦。</h1>
+				<h1 className='text-[40px] sm:text-[64px] md:text-8xl mb-10'>学而不厌，诲人不倦。</h1>
 			</div>
 			<div
 				id='intro2'
 				className='h-screen p-10 bg-gray-50 absolute top-0 left-0 z-10 w-full flex flex-col font-MeriendaOne pl-30 text-center justify-center items-center '
 			>
-				<h1 className='text-8xl mb-10'>
+				<h1 className='text-[40px] sm:text-[64px] md:text-8xl mb-10'>
 					苟利国家生死以，
 					<br />
 					岂因祸福避趋之！
@@ -77,7 +77,7 @@ const Login = memo(() => {
 				id='intro3'
 				className='h-screen p-10 bg-gray-50 absolute top-0 left-0 z-10 w-full flex flex-col font-MeriendaOne pl-30 text-center justify-center items-center '
 			>
-				<h1 className='text-8xl mb-10'>
+				<h1 className='text-[40px] sm:text-[64px] md:text-8xl mb-10'>
 					世界是一场空虚的宇宙，
 					<br />
 					有时候仍像是一个梦。
@@ -87,7 +87,7 @@ const Login = memo(() => {
 				id='intro4'
 				className='h-screen p-10 bg-gray-50 absolute top-0 left-0 z-10 w-full flex flex-col font-MeriendaOne pl-30 text-center justify-center items-center'
 			>
-				<h1 className='text-8xl mb-10'>
+				<h1 className='text-[40px] sm:text-[64px] md:text-8xl mb-10'>
 					为天地立心，
 					<br />
 					为生民立命，
