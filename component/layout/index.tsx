@@ -5,6 +5,7 @@ import SideColumn from '@component/layout/sideColumn'
 import '../../index.scss'
 import MoveCircle from '@component/layout/moveCircle'
 import MoveStar from '@component/layout/moveStar'
+import AiChat from '@component/aiChat'
 
 interface ILayoutProps {
 	children?: React.ReactNode
@@ -119,6 +120,8 @@ const PageLayout = memo((props: ILayoutProps) => {
 						顶部
 					</div>
 				</div>
+				{/* 全局 AI 客服，除开场页和登录页外所有页面可用 */}
+				<AiChat />
 			</div>
 		</ThemeContext.Provider>
 	)
